@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MizanAi | Analog IC Optimization Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="grid-bg"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="brand">
+        <span class="brand-accent">Mizan</span>Ai
+      </div>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#code">API</a>
+        <a href="#footer">Contact</a>
+      </nav>
+
+      <div class="nav-buttons">
+        <a href="#" class="btn btn-secondary">Documentation</a>
+        <a href="#" class="btn btn-primary">Install via pip</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          Bayesian Optimization • Ngspice Powered • Python Native
+        </div>
+
+        <h1>
+          Automate Analog IC Sizing
+          with Bayesian Intelligence
+        </h1>
+
+        <p class="hero-text">
+          MizanAi leverages the Optuna framework and Ngspice to intelligently
+          balance complex CMOS trade-offs — transforming days of manual
+          parameter sweeps into minutes of automated optimization.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary btn-large">
+            View Documentation
+          </a>
+
+          <a href="#" class="btn btn-outline btn-large">
+            Request Access
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>Bayesian</h3>
+            <p>Optimization Engine</p>
+          </div>
+
+          <div class="stat">
+            <h3>Ngspice</h3>
+            <p>Simulation Backend</p>
+          </div>
+
+          <div class="stat">
+            <h3>Python</h3>
+            <p>Developer Workflow</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Terminal Window -->
+      <div class="terminal-wrapper">
+
+        <div class="terminal">
+
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="terminal-title">
+              sizing_optimization.py
+            </div>
+          </div>
+
+          <div class="terminal-body">
+
+<pre><code><span class="code-blue">from</span> mizanai <span class="code-blue">import</span> Optimizer
+
+optimizer = Optimizer(
+    simulator=<span class="code-green">"ngspice"</span>,
+    strategy=<span class="code-green">"bayesian"</span>
+)
+
+optimizer.load_netlist(
+    <span class="code-green">"ota_design.spice"</span>
+)
+
+optimizer.set_targets({
+    <span class="code-green">"gain"</span>: <span class="code-yellow">72</span>,
+    <span class="code-green">"bandwidth"</span>: <span class="code-yellow">120e6</span>,
+    <span class="code-green">"phase_margin"</span>: <span class="code-yellow">65</span>,
+    <span class="code-green">"power"</span>: <span class="code-yellow">0.8e-3</span>
+})
+
+result = optimizer.optimize(
+    trials=<span class="code-yellow">250</span>
+)
+
+print(result.best_parameters)</code></pre>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section class="pipeline" id="pipeline">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-tag">Optimization Pipeline</span>
+        <h2>How MizanAi Works</h2>
+
+        <p>
+          A streamlined workflow designed for modern analog IC engineers.
+        </p>
+      </div>
+
+      <div class="pipeline-grid">
+
+        <div class="pipeline-card">
+          <div class="step-number">01</div>
+
+          <h3>Define Targets</h3>
+
+          <p>
+            Describe circuit topology and target specifications directly
+            in Python with a concise, scriptable API.
+          </p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="step-number">02</div>
+
+          <h3>Bayesian Search</h3>
+
+          <p>
+            Optuna intelligently explores transistor dimensions and
+            parameter spaces using probabilistic optimization.
+          </p>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="step-number">03</div>
+
+          <h3>Ngspice Feedback Loop</h3>
+
+          <p>
+            Ngspice simulations validate each iteration and continuously
+            refine the search toward optimal performance.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-tag">Core Features</span>
+        <h2>Built for Advanced IC Engineering</h2>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">⌁</div>
+
+          <h3>Smart Exploration</h3>
+
+          <p>
+            Replace brute-force parameter sweeps with intelligent Bayesian
+            optimization that converges faster and more efficiently.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚙</div>
+
+          <h3>Engine Agnostic</h3>
+
+          <p>
+            Designed to wrap around industry-standard SPICE engines,
+            beginning with native Ngspice integration.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⌨</div>
+
+          <h3>Linux & Terminal Native</h3>
+
+          <p>
+            Built for engineers who prefer batch-mode workflows,
+            scripting, automation, and reproducibility.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🐍</div>
+
+          <h3>Python Integration</h3>
+
+          <p>
+            Operates naturally inside modern Python engineering and data
+            science environments with minimal overhead.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+
+    <div class="container">
+
+      <div class="cta-box">
+
+        <span class="section-tag">Start Optimizing</span>
+
+        <h2>
+          Accelerate Your Analog Design Flow
+        </h2>
+
+        <p>
+          Reduce iteration cycles, automate repetitive tuning,
+          and focus on architecture instead of manual sweeps.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary btn-large">
+            Install via pip
+          </a>
+
+          <a href="#" class="btn btn-outline btn-large">
+            API Documentation
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+
+    <div class="container footer-container">
+
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-accent">Mizan</span>Ai
+        </div>
+
+        <p class="footer-text">
+          AI-powered analog IC sizing and validation platform.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">GitHub</a>
+        <a href="#">Documentation</a>
+        <a href="#">Licensing</a>
+        <a href="#">Contact</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
